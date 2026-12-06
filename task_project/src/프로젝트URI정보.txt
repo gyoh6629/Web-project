@@ -1,0 +1,10 @@
+기능				URI								Controller									JSP(VIEW)
+메인페이지			/index.do	
+
+로그인			/login.do						controller.LoginController					/loginForm.jsp
+로그인 수행		/loginProcess.do				controller.LoginProcessController
+회원가입			/join.do						controller.joinController					/joinForm.do
+회원가입 수행		/joinProcess.do					controller.joinProcessController			
+
+과제목록			/task/list.do					controller.TaskListController				/task/list.jsp
+과목별 과제목록		/task/listBySubject.do			controller.TaskListBySubjectController		/task/taskBySubject.jsp

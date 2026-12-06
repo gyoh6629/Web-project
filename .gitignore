@@ -1,0 +1,23 @@
+# 빌드 및 컴파일 결과물
+build/
+bin/
+target/
+*.class
+*.war
+*.ear
+
+# 이클립스 워크스페이스 및 서버 설정 (혹시 포함된 경우 대비)
+.metadata/
+Servers/
+RemoteSystemsTempFiles/
+*.tmp
+*.bak
+
+# 이클립스 프로젝트 설정 (다른 PC 이클립스로 바로 Import 하려면 아래 3줄 삭제)
+.project
+.classpath
+.settings/
+
+# OS 생성 파일
+.DS_Store
+Thumbs.db
