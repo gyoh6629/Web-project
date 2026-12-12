@@ -16,9 +16,6 @@ public class TaskServiceImpl implements TaskService {
 	
 	@Override
 	public boolean add(TaskVO task) {
-		if(taskDao.checkTaskNo(task))
-			return false;
-		
 		taskDao.save(task);
 		return true;
 	}
@@ -39,8 +36,13 @@ public class TaskServiceImpl implements TaskService {
 	}
 
 	@Override
-	public List<TaskVO> findBySubject(String memberId, int subject_no) {
-		return taskDao.findBySubject(memberId, subject_no);
+	public List<TaskVO> findBySubject(String memberId, int subjectNo) {
+		return taskDao.findBySubject(memberId, subjectNo);
+	}
+	
+	@Override
+	public TaskVO detailTask(int taskNo) {
+		return taskDao.infoTask(taskNo);
 	}
 	
 }

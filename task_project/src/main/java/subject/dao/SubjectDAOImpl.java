@@ -29,7 +29,7 @@ public class SubjectDAOImpl implements SubjectDAO {
 	}
 
 	@Override
-	public void delete(SubjectVO subject) {
+	public boolean delete(int subjectNo) {
 		
 		String sql  = "delete from p_subject ";
 		       sql += " where subject_no = ? ";
@@ -38,16 +38,18 @@ public class SubjectDAOImpl implements SubjectDAO {
 			Connection conn = new ConnectionFactory().getConnection();
 			PreparedStatement pstmt = conn.prepareStatement(sql);
 		) {
-			pstmt.setInt(1, subject.getSubjectNo());
+			pstmt.setInt(1, subjectNo);
 			pstmt.executeUpdate();
+			return true;
 		} catch (Exception e) {
 			e.printStackTrace();
+			return false;
 		}
 
 	}
 	
 	@Override
-	public void update(SubjectVO subject) {
+	public boolean update(SubjectVO subject) {
 		
 		String sql  = "update p_subject ";
 		       sql += "   set subject_name = ? ";
@@ -60,8 +62,10 @@ public class SubjectDAOImpl implements SubjectDAO {
 			pstmt.setString(1, subject.getSubjectName());
 			pstmt.setInt(2, subject.getSubjectNo());
 			pstmt.executeUpdate();
+			return true;
 		} catch (Exception e) {
 			e.printStackTrace();
+			return false;
 		}
 		
 	}
@@ -104,8 +108,8 @@ public class SubjectDAOImpl implements SubjectDAO {
 			PreparedStatement pstmt = conn.prepareStatement(sql);
 		) {
 			pstmt.setString(1, memberId);
-			
 			ResultSet rs = pstmt.executeQuery();
+			
 			while(rs.next()) {
 				SubjectVO result = new SubjectVO();
 				result.setSubjectNo(rs.getInt("subject_no"));
@@ -116,6 +120,26 @@ public class SubjectDAOImpl implements SubjectDAO {
 			e.printStackTrace();
 		}
 		return subjectList;
+	}
+	
+	public String findByNo(int subjectNo) {
+		
+		String sql  = "select subject_name ";
+		       sql += "  from p_subject ";
+		       sql += " where subject_no = ? ";
+		       
+        try(
+			Connection conn = new ConnectionFactory().getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(sql);
+    	) {
+   	 		pstmt.setInt(1, subjectNo);
+   	 		ResultSet rs = pstmt.executeQuery();
+   	 		
+   	 		return rs.getString("subject_name");
+   		} catch (Exception e) {
+    		e.printStackTrace();
+    		return null;
+   		}
 	}
 
 }

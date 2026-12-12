@@ -5,13 +5,17 @@ import java.util.List;
 import subject.dao.SubjectDAO;
 import subject.dao.SubjectDAOImpl;
 import subject.vo.SubjectVO;
+import task.dao.TaskDAO;
+import task.dao.TaskDAOImpl;
 
 public class SubjectServiceImpl implements SubjectService {
 
 	private SubjectDAO subjectDao;
+	private TaskDAO taskDao;
 	
 	public SubjectServiceImpl() {
 		this.subjectDao = new SubjectDAOImpl();
+		this.taskDao = new TaskDAOImpl();
 	}
 	
 	@Override
@@ -24,18 +28,31 @@ public class SubjectServiceImpl implements SubjectService {
 	}
 
 	@Override
-	public void delete(SubjectVO subject) {
-		subjectDao.delete(subject);
+	public boolean delete(int subjectNo) {
+		if(taskDao.checkTaskBySubject(subjectNo))
+			return false;
+
+		subjectDao.delete(subjectNo);
+		return true;
 	}
 
 	@Override
-	public void update(SubjectVO subject) {
+	public boolean update(SubjectVO subject) {
+		if(taskDao.checkTaskBySubject(subject.getSubjectNo()))
+			return false;
+		
 		subjectDao.update(subject);
+		return true;
 	}
 
 	@Override
 	public List<SubjectVO> findAll(String memberId) {
 		return subjectDao.findAll(memberId);
+	}
+	
+	@Override
+	public String findByNo(int subjectNo) {
+		return subjectDao.findByNo(subjectNo);
 	}
 
 }

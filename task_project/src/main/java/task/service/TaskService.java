@@ -11,4 +11,5 @@ public interface TaskService {
 	void update (TaskVO task);
 	List<TaskVO> taskList(String memberId);
 	List<TaskVO> findBySubject(String memberId, int subject_no);
+	TaskVO detailTask(int taskNo);
 }

@@ -14,7 +14,7 @@ public class TaskDAOImpl implements TaskDAO {
 	@Override
 	public void save(TaskVO task) {
 		
-		String sql  = "insert into p_task(board_no, member_id, subject_no, title, content, due_date, is_completed, reg_date) ";
+		String sql  = "insert into p_task(task_no, member_id, subject_no, title, content, due_date, is_completed, reg_date) ";
 			   sql += "  values(seq_p_task_no.nextval, ?, ?, ?, ?, ?, 'N', SYSDATE) ";
 			   
 		try(
@@ -155,7 +155,7 @@ public class TaskDAOImpl implements TaskDAO {
 
 
 	@Override
-	public TaskVO infoTask(TaskVO task) {
+	public TaskVO infoTask(int taskNo) {
 		
 		String sql  = "select m1.task_no, m1.member_id, m1.subject_no, m2.subject_name, m1.title, m1.content, m1.due_date, m1.is_completed ";
 	       	   sql += "      ,to_char(m1.reg_date, 'YYYY-MM-DD HH24:MI') as reg_date ";
@@ -167,7 +167,7 @@ public class TaskDAOImpl implements TaskDAO {
    			Connection conn = new ConnectionFactory().getConnection();
    			PreparedStatement pstmt = conn.prepareStatement(sql);
    		) {
-   			pstmt.setInt(1, task.getTaskNo());
+   			pstmt.setInt(1, taskNo);
    			
    			ResultSet rs = pstmt.executeQuery();
    			if(rs.next()) {
@@ -177,6 +177,7 @@ public class TaskDAOImpl implements TaskDAO {
    				result.setSubjectNo(rs.getInt("subject_no"));
    				result.setSubjectName(rs.getString("subject_name"));
    				result.setTitle(rs.getString("title"));
+   				result.setContent(rs.getString("content"));
    				result.setDueDate(rs.getString("due_date"));
    				result.setIsCompleted(rs.getString("is_completed"));
    				result.setRegDate(rs.getString("reg_date"));
@@ -189,7 +190,7 @@ public class TaskDAOImpl implements TaskDAO {
 	}
 
 	@Override
-	public boolean checkTaskNo(TaskVO task) {
+	public boolean checkTaskByMember(String memberId) {
 		
 		String sql  = "select task_no ";
 		       sql += "  from p_task ";
@@ -199,7 +200,7 @@ public class TaskDAOImpl implements TaskDAO {
 	   		Connection conn = new ConnectionFactory().getConnection();
 	   		PreparedStatement pstmt = conn.prepareStatement(sql);
 	   	) {
-			pstmt.setString(1, task.getMemberId());
+			pstmt.setString(1, memberId);
 			
 			ResultSet rs = pstmt.executeQuery();
 			if(rs.next())
@@ -210,4 +211,27 @@ public class TaskDAOImpl implements TaskDAO {
 		return false;
 	}
 
+	@Override
+	public boolean checkTaskBySubject(int subjectNo) {
+		
+		String sql  = "select task_no ";
+	       sql += "  from p_task ";
+	       sql += " where subject_no = ? ";
+	
+		try(
+			Connection conn = new ConnectionFactory().getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setInt(1, subjectNo);
+			
+			ResultSet rs = pstmt.executeQuery();
+			if(rs.next())
+				return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return false;
+	
+	}
+	
 }

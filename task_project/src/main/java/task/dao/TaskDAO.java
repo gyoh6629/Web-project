@@ -11,6 +11,7 @@ public interface TaskDAO {
 	void update(TaskVO task);
 	List<TaskVO> findAll(String memberId);
 	List<TaskVO> findBySubject(String memberId, int subjectNo);
-	TaskVO infoTask(TaskVO task);
-	boolean checkTaskNo(TaskVO task);
+	TaskVO infoTask(int taskNo);
+	boolean checkTaskByMember(String memberId);
+	boolean checkTaskBySubject(int subjectNo);
 }

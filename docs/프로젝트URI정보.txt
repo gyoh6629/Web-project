@@ -1,0 +1,15 @@
+기능					URI							Controller									JSP(VIEW / 이동 경로)
+초기 진입(루트)		/							- (직접 접근)								/index.jsp (로그인 시 redirect:/task/main.do)
+회원가입				/member/join.do				controller.JoinController					/member/joinForm.jsp
+회원가입 수행			/member/joinProcess.do		controller.JoinProcessController			/common/alert.jsp
+로그인				/member/login.do			controller.LoginController					/member/loginForm.jsp
+로그인 수행			/member/loginProcess.do		controller.LoginProcessController			redirect:/ (실패 시 /common/alert.jsp)
+로그아웃				/member/logout.do			controller.LogoutController					redirect:/
+
+메인(과제 목록)		/task/main.do				controller.TaskMainController				/task/main.jsp (과목 없음: redirect:/task/subject.do)
+과목 관리				/task/subject.do			controller.SubjectController				/subject/subjectForm.jsp
+과목 등록·수정·삭제		/task/subjectProcess.do		controller.SubjectProcessController			redirect:/task/main.do (예외 시 /common/alert.jsp)
+과제 등록				/task/addTask.do			controller.TaskAddController				/task/taskForm.jsp
+과제 등록 수행			/task/addTaskProcess.do		controller.TaskAddProcessController			redirect:/task/main.do
+과제 상세·수정			/task/detail.do				controller.DetailController					/task/taskForm.jsp
+과제 수정 수행			/task/detailProcess.do		controller.DetailProcessController			redirect:/task/main.do
